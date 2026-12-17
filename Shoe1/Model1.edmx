@@ -1,0 +1,949 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ShoeStoreDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AccountUsers">
+          <Key>
+            <PropertyRef Name="AccountId" />
+          </Key>
+          <Property Name="AccountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="Surname" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="GivenName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Patronymic" Type="nvarchar" MaxLength="100" />
+          <Property Name="EmailLogin" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="PassCode" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Brands">
+          <Key>
+            <PropertyRef Name="BrandId" />
+          </Key>
+          <Property Name="BrandId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BrandName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CategorySizeGrids">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+            <PropertyRef Name="SizeId" />
+          </Key>
+          <Property Name="CategoryId" Type="int" Nullable="false" />
+          <Property Name="SizeId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CustomerOrders">
+          <Key>
+            <PropertyRef Name="OrderId" />
+          </Key>
+          <Property Name="OrderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderNumber" Type="int" Nullable="false" />
+          <Property Name="AccountId" Type="int" Nullable="false" />
+          <Property Name="LocationId" Type="int" Nullable="false" />
+          <Property Name="StateId" Type="int" Nullable="false" />
+          <Property Name="CreatedDate" Type="date" Nullable="false" />
+          <Property Name="DeliveryDate" Type="date" Nullable="false" />
+          <Property Name="PickupPin" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FootwearCatalog">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SkuCode" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ProductTitle" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="UnitId" Type="int" Nullable="false" />
+          <Property Name="UnitPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="VendorId" Type="int" Nullable="false" />
+          <Property Name="BrandId" Type="int" Nullable="false" />
+          <Property Name="CategoryId" Type="int" Nullable="false" />
+          <Property Name="DiscountPercent" Type="tinyint" Nullable="false" />
+          <Property Name="FullDescription" Type="nvarchar" MaxLength="1000" />
+          <Property Name="ImageFile" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="MeasureUnits">
+          <Key>
+            <PropertyRef Name="UnitId" />
+          </Key>
+          <Property Name="UnitId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UnitTitle" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrderProducts">
+          <Key>
+            <PropertyRef Name="OrderProductId" />
+          </Key>
+          <Property Name="OrderProductId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderId" Type="int" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="OrderQty" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OrderStates">
+          <Key>
+            <PropertyRef Name="StateId" />
+          </Key>
+          <Property Name="StateId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StateName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PickupLocations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ZipCode" Type="char" MaxLength="6" Nullable="false" />
+          <Property Name="CityName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="StreetName" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="HouseNumber" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="ShoeCategories">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ShoeSizes">
+          <Key>
+            <PropertyRef Name="SizeId" />
+          </Key>
+          <Property Name="SizeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SizeNumber" Type="decimal" Precision="4" Scale="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="UserRoles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vendors">
+          <Key>
+            <PropertyRef Name="VendorId" />
+          </Key>
+          <Property Name="VendorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VendorName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WarehouseBalances">
+          <Key>
+            <PropertyRef Name="BalanceId" />
+          </Key>
+          <Property Name="BalanceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
+          <Property Name="SizeId" Type="int" Nullable="false" />
+          <Property Name="AvailableQty" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_AccountUsers_UserRoles">
+          <End Role="UserRoles" Type="Self.UserRoles" Multiplicity="1" />
+          <End Role="AccountUsers" Type="Self.AccountUsers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserRoles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="AccountUsers">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CategorySizeGrids_ShoeCategories">
+          <End Role="ShoeCategories" Type="Self.ShoeCategories" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="CategorySizeGrids" Type="Self.CategorySizeGrids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeCategories">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="CategorySizeGrids">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CategorySizeGrids_ShoeSizes">
+          <End Role="ShoeSizes" Type="Self.ShoeSizes" Multiplicity="1" />
+          <End Role="CategorySizeGrids" Type="Self.CategorySizeGrids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeSizes">
+              <PropertyRef Name="SizeId" />
+            </Principal>
+            <Dependent Role="CategorySizeGrids">
+              <PropertyRef Name="SizeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_AccountUsers">
+          <End Role="AccountUsers" Type="Self.AccountUsers" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccountUsers">
+              <PropertyRef Name="AccountId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="AccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_OrderStates">
+          <End Role="OrderStates" Type="Self.OrderStates" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStates">
+              <PropertyRef Name="StateId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_PickupLocations">
+          <End Role="PickupLocations" Type="Self.PickupLocations" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PickupLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_Brands">
+          <End Role="Brands" Type="Self.Brands" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="BrandId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_MeasureUnits">
+          <End Role="MeasureUnits" Type="Self.MeasureUnits" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MeasureUnits">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_ShoeCategories">
+          <End Role="ShoeCategories" Type="Self.ShoeCategories" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeCategories">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_Vendors">
+          <End Role="Vendors" Type="Self.Vendors" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vendors">
+              <PropertyRef Name="VendorId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="VendorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProducts_CustomerOrders">
+          <End Role="CustomerOrders" Type="Self.CustomerOrders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="OrderProducts" Type="Self.OrderProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerOrders">
+              <PropertyRef Name="OrderId" />
+            </Principal>
+            <Dependent Role="OrderProducts">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProducts_FootwearCatalog">
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="1" />
+          <End Role="OrderProducts" Type="Self.OrderProducts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FootwearCatalog">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="OrderProducts">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WarehouseBalances_FootwearCatalog">
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WarehouseBalances" Type="Self.WarehouseBalances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FootwearCatalog">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="WarehouseBalances">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WarehouseBalances_ShoeSizes">
+          <End Role="ShoeSizes" Type="Self.ShoeSizes" Multiplicity="1" />
+          <End Role="WarehouseBalances" Type="Self.WarehouseBalances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeSizes">
+              <PropertyRef Name="SizeId" />
+            </Principal>
+            <Dependent Role="WarehouseBalances">
+              <PropertyRef Name="SizeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ShoeStoreDBModelContainer">
+          <EntitySet Name="AccountUsers" EntityType="Self.AccountUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Brands" EntityType="Self.Brands" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CategorySizeGrids" EntityType="Self.CategorySizeGrids" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerOrders" EntityType="Self.CustomerOrders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FootwearCatalog" EntityType="Self.FootwearCatalog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MeasureUnits" EntityType="Self.MeasureUnits" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderProducts" EntityType="Self.OrderProducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderStates" EntityType="Self.OrderStates" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PickupLocations" EntityType="Self.PickupLocations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ShoeCategories" EntityType="Self.ShoeCategories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ShoeSizes" EntityType="Self.ShoeSizes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserRoles" EntityType="Self.UserRoles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vendors" EntityType="Self.Vendors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WarehouseBalances" EntityType="Self.WarehouseBalances" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_AccountUsers_UserRoles" Association="Self.FK_AccountUsers_UserRoles">
+            <End Role="UserRoles" EntitySet="UserRoles" />
+            <End Role="AccountUsers" EntitySet="AccountUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CategorySizeGrids_ShoeCategories" Association="Self.FK_CategorySizeGrids_ShoeCategories">
+            <End Role="ShoeCategories" EntitySet="ShoeCategories" />
+            <End Role="CategorySizeGrids" EntitySet="CategorySizeGrids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CategorySizeGrids_ShoeSizes" Association="Self.FK_CategorySizeGrids_ShoeSizes">
+            <End Role="ShoeSizes" EntitySet="ShoeSizes" />
+            <End Role="CategorySizeGrids" EntitySet="CategorySizeGrids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_AccountUsers" Association="Self.FK_CustomerOrders_AccountUsers">
+            <End Role="AccountUsers" EntitySet="AccountUsers" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_OrderStates" Association="Self.FK_CustomerOrders_OrderStates">
+            <End Role="OrderStates" EntitySet="OrderStates" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_PickupLocations" Association="Self.FK_CustomerOrders_PickupLocations">
+            <End Role="PickupLocations" EntitySet="PickupLocations" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_Brands" Association="Self.FK_FootwearCatalog_Brands">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_MeasureUnits" Association="Self.FK_FootwearCatalog_MeasureUnits">
+            <End Role="MeasureUnits" EntitySet="MeasureUnits" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_ShoeCategories" Association="Self.FK_FootwearCatalog_ShoeCategories">
+            <End Role="ShoeCategories" EntitySet="ShoeCategories" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_Vendors" Association="Self.FK_FootwearCatalog_Vendors">
+            <End Role="Vendors" EntitySet="Vendors" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProducts_CustomerOrders" Association="Self.FK_OrderProducts_CustomerOrders">
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+            <End Role="OrderProducts" EntitySet="OrderProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProducts_FootwearCatalog" Association="Self.FK_OrderProducts_FootwearCatalog">
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+            <End Role="OrderProducts" EntitySet="OrderProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WarehouseBalances_FootwearCatalog" Association="Self.FK_WarehouseBalances_FootwearCatalog">
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalog" />
+            <End Role="WarehouseBalances" EntitySet="WarehouseBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WarehouseBalances_ShoeSizes" Association="Self.FK_WarehouseBalances_ShoeSizes">
+            <End Role="ShoeSizes" EntitySet="ShoeSizes" />
+            <End Role="WarehouseBalances" EntitySet="WarehouseBalances" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ShoeStoreDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AccountUser">
+          <Key>
+            <PropertyRef Name="AccountId" />
+          </Key>
+          <Property Name="AccountId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="Surname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GivenName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="EmailLogin" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PassCode" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="UserRole" Relationship="Self.FK_AccountUsers_UserRoles" FromRole="AccountUsers" ToRole="UserRoles" />
+          <NavigationProperty Name="CustomerOrders" Relationship="Self.FK_CustomerOrders_AccountUsers" FromRole="AccountUsers" ToRole="CustomerOrders" />
+        </EntityType>
+        <EntityType Name="Brand">
+          <Key>
+            <PropertyRef Name="BrandId" />
+          </Key>
+          <Property Name="BrandId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BrandName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FootwearCatalogs" Relationship="Self.FK_FootwearCatalog_Brands" FromRole="Brands" ToRole="FootwearCatalog" />
+        </EntityType>
+        <EntityType Name="CustomerOrder">
+          <Key>
+            <PropertyRef Name="OrderId" />
+          </Key>
+          <Property Name="OrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderNumber" Type="Int32" Nullable="false" />
+          <Property Name="AccountId" Type="Int32" Nullable="false" />
+          <Property Name="LocationId" Type="Int32" Nullable="false" />
+          <Property Name="StateId" Type="Int32" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="DeliveryDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="PickupPin" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AccountUser" Relationship="Self.FK_CustomerOrders_AccountUsers" FromRole="CustomerOrders" ToRole="AccountUsers" />
+          <NavigationProperty Name="OrderState" Relationship="Self.FK_CustomerOrders_OrderStates" FromRole="CustomerOrders" ToRole="OrderStates" />
+          <NavigationProperty Name="PickupLocation" Relationship="Self.FK_CustomerOrders_PickupLocations" FromRole="CustomerOrders" ToRole="PickupLocations" />
+          <NavigationProperty Name="OrderProducts" Relationship="Self.FK_OrderProducts_CustomerOrders" FromRole="CustomerOrders" ToRole="OrderProducts" />
+        </EntityType>
+        <EntityType Name="FootwearCatalog">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SkuCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProductTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UnitId" Type="Int32" Nullable="false" />
+          <Property Name="UnitPrice" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="VendorId" Type="Int32" Nullable="false" />
+          <Property Name="BrandId" Type="Int32" Nullable="false" />
+          <Property Name="CategoryId" Type="Int32" Nullable="false" />
+          <Property Name="DiscountPercent" Type="Byte" Nullable="false" />
+          <Property Name="FullDescription" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="ImageFile" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Brand" Relationship="Self.FK_FootwearCatalog_Brands" FromRole="FootwearCatalog" ToRole="Brands" />
+          <NavigationProperty Name="MeasureUnit" Relationship="Self.FK_FootwearCatalog_MeasureUnits" FromRole="FootwearCatalog" ToRole="MeasureUnits" />
+          <NavigationProperty Name="ShoeCategory" Relationship="Self.FK_FootwearCatalog_ShoeCategories" FromRole="FootwearCatalog" ToRole="ShoeCategories" />
+          <NavigationProperty Name="Vendor" Relationship="Self.FK_FootwearCatalog_Vendors" FromRole="FootwearCatalog" ToRole="Vendors" />
+          <NavigationProperty Name="OrderProducts" Relationship="Self.FK_OrderProducts_FootwearCatalog" FromRole="FootwearCatalog" ToRole="OrderProducts" />
+          <NavigationProperty Name="WarehouseBalances" Relationship="Self.FK_WarehouseBalances_FootwearCatalog" FromRole="FootwearCatalog" ToRole="WarehouseBalances" />
+        </EntityType>
+        <EntityType Name="MeasureUnit">
+          <Key>
+            <PropertyRef Name="UnitId" />
+          </Key>
+          <Property Name="UnitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UnitTitle" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FootwearCatalogs" Relationship="Self.FK_FootwearCatalog_MeasureUnits" FromRole="MeasureUnits" ToRole="FootwearCatalog" />
+        </EntityType>
+        <EntityType Name="OrderProduct">
+          <Key>
+            <PropertyRef Name="OrderProductId" />
+          </Key>
+          <Property Name="OrderProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="OrderQty" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CustomerOrder" Relationship="Self.FK_OrderProducts_CustomerOrders" FromRole="OrderProducts" ToRole="CustomerOrders" />
+          <NavigationProperty Name="FootwearCatalog" Relationship="Self.FK_OrderProducts_FootwearCatalog" FromRole="OrderProducts" ToRole="FootwearCatalog" />
+        </EntityType>
+        <EntityType Name="OrderState">
+          <Key>
+            <PropertyRef Name="StateId" />
+          </Key>
+          <Property Name="StateId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StateName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CustomerOrders" Relationship="Self.FK_CustomerOrders_OrderStates" FromRole="OrderStates" ToRole="CustomerOrders" />
+        </EntityType>
+        <EntityType Name="PickupLocation">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ZipCode" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="CityName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StreetName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="HouseNumber" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerOrders" Relationship="Self.FK_CustomerOrders_PickupLocations" FromRole="PickupLocations" ToRole="CustomerOrders" />
+        </EntityType>
+        <EntityType Name="ShoeCategory">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FootwearCatalogs" Relationship="Self.FK_FootwearCatalog_ShoeCategories" FromRole="ShoeCategories" ToRole="FootwearCatalog" />
+          <NavigationProperty Name="ShoeSizes" Relationship="Self.CategorySizeGrids" FromRole="ShoeCategories" ToRole="ShoeSizes" />
+        </EntityType>
+        <EntityType Name="ShoeSize">
+          <Key>
+            <PropertyRef Name="SizeId" />
+          </Key>
+          <Property Name="SizeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SizeNumber" Type="Decimal" Precision="4" Scale="1" Nullable="false" />
+          <NavigationProperty Name="WarehouseBalances" Relationship="Self.FK_WarehouseBalances_ShoeSizes" FromRole="ShoeSizes" ToRole="WarehouseBalances" />
+          <NavigationProperty Name="ShoeCategories" Relationship="Self.CategorySizeGrids" FromRole="ShoeSizes" ToRole="ShoeCategories" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="UserRole">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="AccountUsers" Relationship="Self.FK_AccountUsers_UserRoles" FromRole="UserRoles" ToRole="AccountUsers" />
+        </EntityType>
+        <EntityType Name="Vendor">
+          <Key>
+            <PropertyRef Name="VendorId" />
+          </Key>
+          <Property Name="VendorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VendorName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="FootwearCatalogs" Relationship="Self.FK_FootwearCatalog_Vendors" FromRole="Vendors" ToRole="FootwearCatalog" />
+        </EntityType>
+        <EntityType Name="WarehouseBalance">
+          <Key>
+            <PropertyRef Name="BalanceId" />
+          </Key>
+          <Property Name="BalanceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
+          <Property Name="SizeId" Type="Int32" Nullable="false" />
+          <Property Name="AvailableQty" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="FootwearCatalog" Relationship="Self.FK_WarehouseBalances_FootwearCatalog" FromRole="WarehouseBalances" ToRole="FootwearCatalog" />
+          <NavigationProperty Name="ShoeSize" Relationship="Self.FK_WarehouseBalances_ShoeSizes" FromRole="WarehouseBalances" ToRole="ShoeSizes" />
+        </EntityType>
+        <Association Name="FK_AccountUsers_UserRoles">
+          <End Role="UserRoles" Type="Self.UserRole" Multiplicity="1" />
+          <End Role="AccountUsers" Type="Self.AccountUser" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserRoles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="AccountUsers">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_AccountUsers">
+          <End Role="AccountUsers" Type="Self.AccountUser" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccountUsers">
+              <PropertyRef Name="AccountId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="AccountId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_Brands">
+          <End Role="Brands" Type="Self.Brand" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Brands">
+              <PropertyRef Name="BrandId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="BrandId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_OrderStates">
+          <End Role="OrderStates" Type="Self.OrderState" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderStates">
+              <PropertyRef Name="StateId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="StateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerOrders_PickupLocations">
+          <End Role="PickupLocations" Type="Self.PickupLocation" Multiplicity="1" />
+          <End Role="CustomerOrders" Type="Self.CustomerOrder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PickupLocations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="CustomerOrders">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProducts_CustomerOrders">
+          <End Role="CustomerOrders" Type="Self.CustomerOrder" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="OrderProducts" Type="Self.OrderProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerOrders">
+              <PropertyRef Name="OrderId" />
+            </Principal>
+            <Dependent Role="OrderProducts">
+              <PropertyRef Name="OrderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_MeasureUnits">
+          <End Role="MeasureUnits" Type="Self.MeasureUnit" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MeasureUnits">
+              <PropertyRef Name="UnitId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="UnitId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_ShoeCategories">
+          <End Role="ShoeCategories" Type="Self.ShoeCategory" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeCategories">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FootwearCatalog_Vendors">
+          <End Role="Vendors" Type="Self.Vendor" Multiplicity="1" />
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Vendors">
+              <PropertyRef Name="VendorId" />
+            </Principal>
+            <Dependent Role="FootwearCatalog">
+              <PropertyRef Name="VendorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OrderProducts_FootwearCatalog">
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="1" />
+          <End Role="OrderProducts" Type="Self.OrderProduct" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FootwearCatalog">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="OrderProducts">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WarehouseBalances_FootwearCatalog">
+          <End Role="FootwearCatalog" Type="Self.FootwearCatalog" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="WarehouseBalances" Type="Self.WarehouseBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FootwearCatalog">
+              <PropertyRef Name="ProductId" />
+            </Principal>
+            <Dependent Role="WarehouseBalances">
+              <PropertyRef Name="ProductId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WarehouseBalances_ShoeSizes">
+          <End Role="ShoeSizes" Type="Self.ShoeSize" Multiplicity="1" />
+          <End Role="WarehouseBalances" Type="Self.WarehouseBalance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ShoeSizes">
+              <PropertyRef Name="SizeId" />
+            </Principal>
+            <Dependent Role="WarehouseBalances">
+              <PropertyRef Name="SizeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CategorySizeGrids">
+          <End Role="ShoeCategories" Type="Self.ShoeCategory" Multiplicity="*" />
+          <End Role="ShoeSizes" Type="Self.ShoeSize" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="ShoeStoreDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AccountUsers" EntityType="Self.AccountUser" />
+          <EntitySet Name="Brands" EntityType="Self.Brand" />
+          <EntitySet Name="CustomerOrders" EntityType="Self.CustomerOrder" />
+          <EntitySet Name="FootwearCatalogs" EntityType="Self.FootwearCatalog" />
+          <EntitySet Name="MeasureUnits" EntityType="Self.MeasureUnit" />
+          <EntitySet Name="OrderProducts" EntityType="Self.OrderProduct" />
+          <EntitySet Name="OrderStates" EntityType="Self.OrderState" />
+          <EntitySet Name="PickupLocations" EntityType="Self.PickupLocation" />
+          <EntitySet Name="ShoeCategories" EntityType="Self.ShoeCategory" />
+          <EntitySet Name="ShoeSizes" EntityType="Self.ShoeSize" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="UserRoles" EntityType="Self.UserRole" />
+          <EntitySet Name="Vendors" EntityType="Self.Vendor" />
+          <EntitySet Name="WarehouseBalances" EntityType="Self.WarehouseBalance" />
+          <AssociationSet Name="FK_AccountUsers_UserRoles" Association="Self.FK_AccountUsers_UserRoles">
+            <End Role="UserRoles" EntitySet="UserRoles" />
+            <End Role="AccountUsers" EntitySet="AccountUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_AccountUsers" Association="Self.FK_CustomerOrders_AccountUsers">
+            <End Role="AccountUsers" EntitySet="AccountUsers" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_Brands" Association="Self.FK_FootwearCatalog_Brands">
+            <End Role="Brands" EntitySet="Brands" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_OrderStates" Association="Self.FK_CustomerOrders_OrderStates">
+            <End Role="OrderStates" EntitySet="OrderStates" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerOrders_PickupLocations" Association="Self.FK_CustomerOrders_PickupLocations">
+            <End Role="PickupLocations" EntitySet="PickupLocations" />
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProducts_CustomerOrders" Association="Self.FK_OrderProducts_CustomerOrders">
+            <End Role="CustomerOrders" EntitySet="CustomerOrders" />
+            <End Role="OrderProducts" EntitySet="OrderProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_MeasureUnits" Association="Self.FK_FootwearCatalog_MeasureUnits">
+            <End Role="MeasureUnits" EntitySet="MeasureUnits" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_ShoeCategories" Association="Self.FK_FootwearCatalog_ShoeCategories">
+            <End Role="ShoeCategories" EntitySet="ShoeCategories" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FootwearCatalog_Vendors" Association="Self.FK_FootwearCatalog_Vendors">
+            <End Role="Vendors" EntitySet="Vendors" />
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OrderProducts_FootwearCatalog" Association="Self.FK_OrderProducts_FootwearCatalog">
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+            <End Role="OrderProducts" EntitySet="OrderProducts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WarehouseBalances_FootwearCatalog" Association="Self.FK_WarehouseBalances_FootwearCatalog">
+            <End Role="FootwearCatalog" EntitySet="FootwearCatalogs" />
+            <End Role="WarehouseBalances" EntitySet="WarehouseBalances" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WarehouseBalances_ShoeSizes" Association="Self.FK_WarehouseBalances_ShoeSizes">
+            <End Role="ShoeSizes" EntitySet="ShoeSizes" />
+            <End Role="WarehouseBalances" EntitySet="WarehouseBalances" />
+          </AssociationSet>
+          <AssociationSet Name="CategorySizeGrids" Association="Self.CategorySizeGrids">
+            <End Role="ShoeCategories" EntitySet="ShoeCategories" />
+            <End Role="ShoeSizes" EntitySet="ShoeSizes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ShoeStoreDBModelContainer" CdmEntityContainer="ShoeStoreDBEntities">
+          <EntitySetMapping Name="AccountUsers">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.AccountUser">
+              <MappingFragment StoreEntitySet="AccountUsers">
+                <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="Surname" ColumnName="Surname" />
+                <ScalarProperty Name="GivenName" ColumnName="GivenName" />
+                <ScalarProperty Name="Patronymic" ColumnName="Patronymic" />
+                <ScalarProperty Name="EmailLogin" ColumnName="EmailLogin" />
+                <ScalarProperty Name="PassCode" ColumnName="PassCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Brands">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.Brand">
+              <MappingFragment StoreEntitySet="Brands">
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="BrandName" ColumnName="BrandName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerOrders">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.CustomerOrder">
+              <MappingFragment StoreEntitySet="CustomerOrders">
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="OrderNumber" ColumnName="OrderNumber" />
+                <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+                <ScalarProperty Name="PickupPin" ColumnName="PickupPin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FootwearCatalogs">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.FootwearCatalog">
+              <MappingFragment StoreEntitySet="FootwearCatalog">
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="SkuCode" ColumnName="SkuCode" />
+                <ScalarProperty Name="ProductTitle" ColumnName="ProductTitle" />
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+                <ScalarProperty Name="VendorId" ColumnName="VendorId" />
+                <ScalarProperty Name="BrandId" ColumnName="BrandId" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="DiscountPercent" ColumnName="DiscountPercent" />
+                <ScalarProperty Name="FullDescription" ColumnName="FullDescription" />
+                <ScalarProperty Name="ImageFile" ColumnName="ImageFile" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MeasureUnits">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.MeasureUnit">
+              <MappingFragment StoreEntitySet="MeasureUnits">
+                <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+                <ScalarProperty Name="UnitTitle" ColumnName="UnitTitle" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderProducts">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.OrderProduct">
+              <MappingFragment StoreEntitySet="OrderProducts">
+                <ScalarProperty Name="OrderProductId" ColumnName="OrderProductId" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="OrderQty" ColumnName="OrderQty" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderStates">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.OrderState">
+              <MappingFragment StoreEntitySet="OrderStates">
+                <ScalarProperty Name="StateId" ColumnName="StateId" />
+                <ScalarProperty Name="StateName" ColumnName="StateName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PickupLocations">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.PickupLocation">
+              <MappingFragment StoreEntitySet="PickupLocations">
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="ZipCode" ColumnName="ZipCode" />
+                <ScalarProperty Name="CityName" ColumnName="CityName" />
+                <ScalarProperty Name="StreetName" ColumnName="StreetName" />
+                <ScalarProperty Name="HouseNumber" ColumnName="HouseNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ShoeCategories">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.ShoeCategory">
+              <MappingFragment StoreEntitySet="ShoeCategories">
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ShoeSizes">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.ShoeSize">
+              <MappingFragment StoreEntitySet="ShoeSizes">
+                <ScalarProperty Name="SizeId" ColumnName="SizeId" />
+                <ScalarProperty Name="SizeNumber" ColumnName="SizeNumber" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserRoles">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.UserRole">
+              <MappingFragment StoreEntitySet="UserRoles">
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vendors">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.Vendor">
+              <MappingFragment StoreEntitySet="Vendors">
+                <ScalarProperty Name="VendorId" ColumnName="VendorId" />
+                <ScalarProperty Name="VendorName" ColumnName="VendorName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WarehouseBalances">
+            <EntityTypeMapping TypeName="ShoeStoreDBModel.WarehouseBalance">
+              <MappingFragment StoreEntitySet="WarehouseBalances">
+                <ScalarProperty Name="BalanceId" ColumnName="BalanceId" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+                <ScalarProperty Name="SizeId" ColumnName="SizeId" />
+                <ScalarProperty Name="AvailableQty" ColumnName="AvailableQty" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="CategorySizeGrids" TypeName="ShoeStoreDBModel.CategorySizeGrids" StoreEntitySet="CategorySizeGrids">
+            <EndProperty Name="ShoeCategories">
+              <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+            </EndProperty>
+            <EndProperty Name="ShoeSizes">
+              <ScalarProperty Name="SizeId" ColumnName="SizeId" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

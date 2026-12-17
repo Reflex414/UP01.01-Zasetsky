@@ -1,0 +1,98 @@
+<Window x:Class="Shoe1.Pages.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказ"
+        Width="520"
+        Height="560"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Times New Roman"
+        Background="#FFFFFF">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="46"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#7FFF00" BorderBrush="#2E8B57" BorderThickness="0,0,0,1.5" Padding="14,0">
+            <TextBlock x:Name="TxtHeader"
+                       Text="Добавление заказа"
+                       FontSize="17"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Foreground="#000000"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="18,12">
+            <StackPanel>
+                <TextBlock Text="Номер заказа:" FontWeight="Bold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtOrderNumber" IsReadOnly="True" Background="#F1F5F9" Height="30" VerticalContentAlignment="Center" Padding="6,0" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Статус заказа:" FontWeight="Bold" Margin="0,0,0,3"/>
+                <ComboBox x:Name="CmbState" DisplayMemberPath="StateName" SelectedValuePath="StateId" Height="30" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Адрес пункта выдачи:" FontWeight="Bold" Margin="0,0,0,3"/>
+                <ComboBox x:Name="CmbLocation" DisplayMemberPath="DisplayAddress" SelectedValuePath="LocationId" Height="30" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Клиент:" FontWeight="Bold" Margin="0,0,0,3"/>
+                <ComboBox x:Name="CmbUser" DisplayMemberPath="DisplayName" SelectedValuePath="AccountId" Height="30" Margin="0,0,0,10"/>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Дата заказа:" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="DpCreatedDate" Height="30"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата выдачи:" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="DpDeliveryDate" Height="30"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Код для получения:" FontWeight="Bold" Margin="0,0,0,3"/>
+                <TextBox x:Name="TxtPickupPin" Height="30" VerticalContentAlignment="Center" Padding="6,0" Margin="0,0,0,10"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Артикул (товар):" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="CmbProduct" DisplayMemberPath="DisplayProduct" SelectedValuePath="ProductId" Height="30"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Количество:" FontWeight="Bold" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtOrderQty" Height="30" VerticalContentAlignment="Center" Padding="6,0"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="0,1,0,0" Padding="14,10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnSave"
+                        Content="Сохранить"
+                        Height="34"
+                        MinWidth="120"
+                        FontWeight="Bold"
+                        Background="#00FA9A"
+                        BorderBrush="#2E8B57"
+                        Margin="0,0,10,0"
+                        Click="BtnSave_Click"/>
+                <Button Content="Отмена"
+                        Height="34"
+                        MinWidth="100"
+                        Background="#FFFFFF"
+                        BorderBrush="#94A3B8"
+                        IsCancel="True"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

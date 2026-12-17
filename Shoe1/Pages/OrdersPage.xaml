@@ -1,0 +1,109 @@
+<Page x:Class="Shoe1.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="650" d:DesignWidth="1050"
+      FontFamily="Times New Roman"
+      Title="Заказы">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <Button x:Name="BtnAddOrder"
+                    Content="Добавить заказ"
+                    Height="34"
+                    Padding="14,0"
+                    Margin="0,0,10,0"
+                    FontWeight="Bold"
+                    Background="#00FA9A"
+                    BorderBrush="#2E8B57"
+                    Visibility="Collapsed"
+                    Click="BtnAddOrder_Click"/>
+            <Button x:Name="BtnDeleteOrder"
+                    Content="Удалить заказ"
+                    Height="34"
+                    Padding="14,0"
+                    FontWeight="Bold"
+                    Background="#FFFFFF"
+                    BorderBrush="#2E8B57"
+                    Visibility="Collapsed"
+                    Click="BtnDeleteOrder_Click"/>
+        </StackPanel>
+
+        <ListView x:Name="LvOrders"
+                  Grid.Row="1"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  HorizontalContentAlignment="Stretch"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  MouseLeftButtonUp="LvOrders_MouseLeftButtonUp">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#FFFFFF"
+                            BorderBrush="#000000"
+                            BorderThickness="1.5"
+                            Margin="0,0,0,10"
+                            Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="170"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0"
+                                    BorderBrush="#475569"
+                                    BorderThickness="1"
+                                    Padding="10,8">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding OrderArticleText}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="#000000"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding OrderState.StateName}"
+                                               FontSize="14"
+                                               Foreground="#000000"
+                                               Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding PickupAddressText}"
+                                               FontSize="14"
+                                               Foreground="#000000"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding CreatedDateText}"
+                                               FontSize="14"
+                                               Foreground="#000000"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2"
+                                    BorderBrush="#000000"
+                                    BorderThickness="1.2"
+                                    Padding="10,8">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="Дата доставки"
+                                               FontSize="13"
+                                               Foreground="#475569"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding DeliveryDateText}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               Foreground="#000000"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>
